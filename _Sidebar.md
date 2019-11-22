@@ -10,6 +10,8 @@
 - [Service Server](/Galileo-CDR2020/ROS/wiki/Codes-pour-Topics-et-Services#serveur-service)
 - [Service Client](/Galileo-CDR2020/ROS/wiki/Codes-pour-Topics-et-Services#service-client)
 
+**[Launch File](/Galileo-CDR2020/ROS/wiki/Launch-File#launch-file)**
+
 ## Configuration
 
 - [Création d'un package](/Galileo-CDR2020/ROS/wiki/Configurations#création-dun-package)
