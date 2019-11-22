@@ -1,4 +1,4 @@
-# Codes
+# ROS Notes
 
 ## Nodes
 
@@ -14,7 +14,7 @@
 
 **[Launch File](/Galileo-CDR2020/ROS/wiki/Launch-File#launch-file)**
 
-# Configuration
+## Configuration
 
 - [Création d'un package](/Galileo-CDR2020/ROS/wiki/Configurations#création-dun-package)
 - [Types de Message ou Service personnalisés](/Galileo-CDR2020/ROS/wiki/Ajout-de-type-de-Message-ou-Service)
