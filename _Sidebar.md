@@ -12,4 +12,6 @@
 
 ## Configuration
 
+- [Création d'un package](/Galileo-CDR2020/ROS/wiki/Configurations#création-dun-package)
 - [Configuration du package pour ajouter des types de Message ou Service](/Galileo-CDR2020/ROS/wiki/Ajout-de-type-de-Message-ou-Service)
+- [Alias](/Galileo-CDR2020/ROS/wiki/Configurations#alias)
