@@ -42,7 +42,7 @@ if __name__ == '__main__':
 rospy.Subscriber("<topic_name>", <msg_type>, <callback>)
 ```
 
-#### Exemple simple
+#### Exemple simple :
 ```python
 #!/usr/bin/env python
 import rospy
@@ -64,7 +64,6 @@ if __name__ == '__main__':
 ```
 
 ---
----
 ## Service
 
 ### Serveur Service
@@ -78,7 +77,7 @@ def callback(req):
 s = rospy.Service('<service_name>', <service_type>, <callback>)
 ```
 
-#### Exemple simple
+#### Exemple simple :
 ```python
 #!/usr/bin/env python
 from beginner_tutorials.srv import AddTwoInts, AddTwoIntsResponse
@@ -113,7 +112,7 @@ except rospy.ServiceException, e:
   print "Service call failed: %s" % e
 ```
 
-#### Exemple simple
+#### Exemple simple :
 ```python
 #!/usr/bin/env python
 import sys
