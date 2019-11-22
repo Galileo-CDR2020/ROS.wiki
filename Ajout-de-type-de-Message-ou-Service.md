@@ -78,3 +78,26 @@ $ rm -rf build devel install
 $ catkin_make install
 ```
 Cette étape permet de générer les `C++ messages header` des `messages` et `services` dans le dossier `devel/include/<package>/` et les `Python script` dans `devel/lib/python2.7/dist-packages/<package>/(msg|srv)/`
+
+
+## Utilisation
+
+Pour utiliser les messages et services dans un programme, il suffit d'ajouter :
+```python
+from <package_name>.msg import <msg_name>
+from <package_name>.msg import <srv_name>
+```
+
+Et aussi avant d'exécuter le programme, ne pas oublier de sourcer : `$ source devel/setup.bash`
+
+
+## Informations utiles :
+
+- **Ne pas oublier de sourcer** pour chaque terminal ouvert : `$ source devel/setup.bash`
+  Sinon les `messages` et `services` ne sont pas reconnus :
+  Message d'erreur : `ERROR: Cannot load message class for [<pkg>/<msg_name>>]. Are your messages built?`
+
+- **Ne pas utiliser le même nom** pour les `messages` et les `services` d'un même package, sinon erreur lors de `catkin_make install` :
+  ```sh
+  CMake Error: Attempt to add a custom rule to output ".../<workspace>/devel/include/<package>/<msg_name>.h.rule" which already has a custom rule.
+  ```
