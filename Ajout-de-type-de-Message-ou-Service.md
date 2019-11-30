@@ -6,40 +6,41 @@ Toute la configuration s'effectue dans le dossier du package.
 
 ## Configuration pour `msg` ou `srv`
 
-Pour que les fichiers soient utilisés dans le source code en C++, Python, ou autre,
-il faut que les deux lignes suivantes se trouve dans le fichier `package.xml` du package :
+Pour que les fichiers soient utilisés dans le source code en C++, Python, ou autre, il faut modifier plusieurs fichiers :
+
+Tout d'abord, dans le fichier `package.xml` du package, il faut ajouter les deux lignes suivantes :
 ```xml
 <build_depend>message_generation</build_depend>
 <exec_depend>message_runtime</exec_depend>
 ```
 
-Quelques modifications à réaliser dans le fichier `CMakeLists.txt` :
-Pour générer des messages :
-```php
-find_package(catkin REQUIRED COMPONENTS
-  roscpp
-  rospy
-  std_msgs
-  message_generation # ligne à ajouter
-)
-```
+Puis, il faut aussi réaliser quelques modifications dans le fichier `CMakeLists.txt` :
+- Pour générer des messages :
+  ```php
+  find_package(catkin REQUIRED COMPONENTS
+    roscpp
+    rospy
+    std_msgs
+    message_generation # ligne à ajouter
+  )
+  ```
 
-Pour les `message runtime dependency` s'exporte bien :
-```php
-catkin_package(
-  ...
-  CATKIN_DEPENDS message_runtime ...
-  ...
-)
-```
+- Pour que les `message runtime dependency` s'exporte bien :
+  ```php
+  catkin_package(
+    ...
+    CATKIN_DEPENDS message_runtime ...
+    ...
+  )
+  ```
 
-Enfin, il faut s'assurer que la fonction `generate_messages()` est bien appelé, en décommentant les lignes :
-```php
-generate_messages(
-  DEPENDENCIES
-  std_msgs
-)
-```
+- Enfin, il faut s'assurer que la fonction `generate_messages()` est bien appelée, en décommentant les lignes :
+  ```php
+  generate_messages(
+    DEPENDENCIES
+    std_msgs
+  )
+  ```
 
 ## A ajouter pour `msg`
 
@@ -68,9 +69,10 @@ add_service_files(
 
 ## Finalisation
 
-Enfin, il est nécessaire de recompiler les `packages` :
-En étant à l'origine du workspace:
-`$ catkin_make install`
+Enfin, il est nécessaire de recompiler les `packages`, en étant à l'origine du workspace:
+```sh
+$ catkin_make install
+```
 
 Si une erreur se produit, supprimer les dossiers `build`, `devel` et `install`, et ré-exécuter la commande :
 ```sh
@@ -85,7 +87,7 @@ Cette étape permet de générer les `C++ messages header` des `messages` et `se
 Pour utiliser les messages et services dans un programme, il suffit d'ajouter :
 ```python
 from <package_name>.msg import <msg_name>
-from <package_name>.msg import <srv_name>
+from <package_name>.msg import <srv_name>, <srv_name>Response
 ```
 
 Et aussi avant d'exécuter le programme, ne pas oublier de sourcer : `$ source devel/setup.bash`
