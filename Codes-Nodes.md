@@ -70,6 +70,8 @@ if __name__ == '__main__':
 
 #### Syntaxe minimale d'un Service :
 ```python
+from <package_name>.srv import <service_type>, <service_type>Response
+
 def callback(req):
    ...
   return <service_type>Response(...args)
