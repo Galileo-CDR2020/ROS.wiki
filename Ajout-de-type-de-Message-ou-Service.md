@@ -87,7 +87,7 @@ Cette étape permet de générer les `C++ messages header` des `messages` et `se
 Pour utiliser les messages et services dans un programme, il suffit d'ajouter :
 ```python
 from <package_name>.msg import <msg_name>
-from <package_name>.msg import <srv_name>, <srv_name>Response
+from <package_name>.srv import <srv_name>, <srv_name>Response
 ```
 
 Et aussi avant d'exécuter le programme, ne pas oublier de sourcer : `$ source devel/setup.bash`
